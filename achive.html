@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Achievements — Shourya Thorat</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">ST<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="achive.html" class="active">Achievements</a></li>
+    </ul>
+  </nav>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="section achievements-section">
+    <div class="achievements-inner">
+
+      <div class="section-tag"> recognition</div>
+      <h2 class="section-title">My <span class="hl">Achievements</span></h2>
+      <p class="section-sub">Certificates and accomplishments.</p>
+
+      <!-- Slider -->
+      <div class="cert-slider-wrap">
+
+        <button class="slider-arrow" id="prevBtn" onclick="slide(-1)" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        </button>
+
+        <div class="cert-slider">
+          <div class="cert-track" id="certTrack">
+
+            <!-- Slide 1 -->
+            <div class="cert-slide">
+              <div class="cert-card">
+                <img src="WhatsApp Image 2026-04-16 at 9.36.50 AM.jpeg" alt="Achievement" style="width:100%; height:auto;" />
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="cert-slide">
+              <div class="cert-card">
+                <img src="WhatsApp Image 2026-04-16 at 2.15.12 PM.jpeg" alt="Achievement" style="width:100%; height:auto;" />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <button class="slider-arrow" id="nextBtn" onclick="slide(1)" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+        </button>
+
+      </div>
+
+      <!-- Dots -->
+      <div class="cert-dots" id="certDots">
+        <button class="cert-dot active" onclick="goTo(0)"></button>
+        <button class="cert-dot" onclick="goTo(1)"></button>
+        <button class="cert-dot" onclick="goTo(2)"></button>
+        <button class="cert-dot" onclick="goTo(3)"></button>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    let current = 0;
+    const total = 4;
+    const track = document.getElementById('certTrack');
+    const dots = document.querySelectorAll('.cert-dot');
+
+    function goTo(idx) {
+      current = (idx + total) % total;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function slide(dir) { goTo(current + dir); }
+
+    // Auto-advance
+    setInterval(() => slide(1), 4500);
+
+    // Swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) slide(diff > 0 ? 1 : -1);
+    });
+  </script>
+
+</body>
+</html>
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Shourya Thorat</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">ST<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="achive.html">Achievements</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT -->
+  <section class="section about-section">
+    <div class="about-inner reveal">
+
+      <!-- Header -->
+      <div class="about-header">
+        <div class="section-tag">// who I am</div>
+        <h2 class="about-title">About <span class="hl">Me</span></h2>
+        <p class="about-subtitle">Frontend Developer</p>
+        <p class="about-desc">
+          I'm an engineering student learning full-stack development with a strong passion
+          for creating efficient digital solutions. I love turning complex problems into
+          clean, elegant interfaces.
+        </p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" onclick="switchTab('education', this)">Education</button>
+        <button class="tab-btn" onclick="switchTab('skills', this)">Skills</button>
+      </div>
+
+      <!-- EDUCATION TAB -->
+      <div class="tab-content active" id="tab-education">
+        <div class="timeline">
+
+          <!-- MIT Academy -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-school">MIT Academy of Engineering, Pune</div>
+              <div class="timeline-duration">2025 – Present</div>
+              <div class="timeline-detail">B.Tech in Artificial Intelligence and Machine Learning </div>
+              <div class="timeline-score">SGPA: 7.89</div>
+            </div>
+          </div>
+
+          <!-- Matoshree -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-school">SGM Junior College, Karad</div>
+              <div class="timeline-duration">2024 – 2025</div>
+              <div class="timeline-detail">HSC — Science (PCM + IT)</div>
+              <div class="timeline-score">70.17%</div>
+            </div>
+          </div>
+
+          <!-- St. Francis -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-school">Yashwant Highschool, Karad</div>
+              <div class="timeline-duration">Completed 2024</div>
+              <div class="timeline-detail">SSC — Maharashtra State Board</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SKILLS TAB -->
+      <div class="tab-content" id="tab-skills">
+        <div class="skill-list">
+
+          <div class="skill-row">
+            <div class="skill-header">
+              <span class="skill-name">HTML / CSS</span>
+              <span class="skill-pct">95%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-pct="95"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-header">
+              <span class="skill-name">C</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-pct="90"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-header">
+              <span class="skill-name">C++</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-pct="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-row">
+            <div class="skill-header">
+              <span class="skill-name">Python</span>
+              <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-pct="80"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    // Tab switching
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+      if (tab === 'skills') animateBars();
+    }
+
+    // Skill bar animation
+    function animateBars() {
+      document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        bar.style.width = bar.dataset.pct + '%';
+      });
+    }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
+
